@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { ComboboxItem, ComboboxItemIndicator, useForwardPropsEmits } from 'reka-ui'
 import type { ComboboxItemEmits, ComboboxItemProps } from 'reka-ui'
-import { CheckIcon } from '@/icons/layout'
+import { CheckIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = defineProps<
@@ -37,7 +37,7 @@ const forwarded = useForwardPropsEmits(delegated, emits)
       data-slot="combobox-item-indicator"
     >
       <ComboboxItemIndicator>
-        <CheckIcon class="size-4" />
+        <CheckIcon class="size-4" :stroke-width="2" />
       </ComboboxItemIndicator>
     </span>
   </ComboboxItem>

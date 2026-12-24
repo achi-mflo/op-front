@@ -3,7 +3,7 @@
   <span class="flex h-8 items-center">
     <img
       class="h-full w-auto dark:hidden"
-      src="/images/logo/orderpang.png"
+      src="/images/logo/orderpang.webp"
       alt="OrderPang"
       width="600"
       height="113"

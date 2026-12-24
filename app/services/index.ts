@@ -1,4 +1,7 @@
 export { ApiError, apiRequest } from './api'
 export { authService } from './auth'
+export { customerService } from './customers'
+export { dashboardService } from './dashboard'
 export { profileService } from './profile'
+export { reportService } from './reports'
 export type * from './types'

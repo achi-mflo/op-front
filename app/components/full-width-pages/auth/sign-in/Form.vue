@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldError, FieldLabel } from '@/components/ui/field'
@@ -13,7 +12,7 @@ import {
 } from '@/components/ui/input-group'
 import { useAuth } from '@/composables/useAuth'
 import { useFormValidation } from '@/composables/useFormValidation'
-import { EyeCloseIcon, EyeIcon } from '@/icons/layout'
+import { EyeIcon, EyeOffIcon } from '@lucide/vue'
 import { ApiError } from '@/services'
 import { validateSignIn, type SignInFormData } from './schema'
 
@@ -79,8 +78,8 @@ const onSubmit = handleSubmit(async ({ username, password, keepLoggedIn }) => {
             class="text-gray-500 dark:text-gray-400"
             @click="showPassword = !showPassword"
           >
-            <EyeIcon v-if="showPassword" class="fill-current" />
-            <EyeCloseIcon v-else class="fill-current" />
+            <EyeIcon v-if="showPassword" />
+            <EyeOffIcon v-else />
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
@@ -101,12 +100,6 @@ const onSubmit = handleSubmit(async ({ username, password, keepLoggedIn }) => {
           Keep me logged in
         </FieldLabel>
       </Field>
-      <RouterLink
-        to="/reset-password"
-        class="text-sm text-brand-500 hover:text-brand-600 dark:text-brand-400"
-      >
-        Forgot password?
-      </RouterLink>
     </div>
 
     <FieldError v-if="serverError" :errors="[{ message: serverError }]" />

@@ -2,7 +2,7 @@
 import { ref } from 'vue'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { PencilIcon } from '@/icons/layout'
+import { PencilIcon } from '@lucide/vue'
 import AddressItem from './AddressItem.vue'
 import { defaultAddressData } from './data'
 import EditAddressModal from './EditAddressModal.vue'

@@ -2,24 +2,29 @@
 import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { Sidebar, SidebarContent, useSidebar } from '@/components/ui/sidebar'
-import { navItems, othersItems } from './data'
+import { useAuth } from '@/composables/useAuth'
+import { navItems } from './data'
 import AppSidebarHeader from './SidebarHeader.vue'
 import SidebarNavGroup from './SidebarNavGroup.vue'
+import { isPathInside } from './path'
 import type { MenuType, NavItem } from './types'
 
-const menuSections: { type: MenuType; label: string; items: NavItem[] }[] = [
-  { type: 'main', label: 'Menu', items: navItems },
-  { type: 'others', label: 'Others', items: othersItems },
-]
+const { user } = useAuth()
+
+const menuSections = computed<{ type: MenuType; label: string; items: NavItem[] }[]>(() => [
+  {
+    type: 'main',
+    label: 'เมนู',
+    items: navItems.filter((item) => !item.menu || user.value?.role?.menus[item.menu]),
+  },
+])
 
 const findMatchingSubmenu = (path: string) => {
-  for (const section of menuSections) {
-    for (let index = 0; index < section.items.length; index++) {
-      const nav = section.items[index]
-      if (nav.subItems?.some((subItem) => subItem.path === path)) {
-        return { type: section.type, index }
-      }
-    }
+  for (const section of menuSections.value) {
+    const index = section.items.findIndex((nav) =>
+      nav.subItems?.some((subItem) => isPathInside(path, subItem.path)),
+    )
+    if (index !== -1) return { type: section.type, index }
   }
   return null
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useAttrs } from 'vue'
-import { HorizontalDotsIcon } from '@/icons/layout'
+import { EllipsisIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 defineOptions({ inheritAttrs: false })
@@ -21,7 +21,7 @@ const attrs = useAttrs()
     "
   >
     <slot>
-      <HorizontalDotsIcon />
+      <EllipsisIcon />
     </slot>
     <span class="sr-only">More pages</span>
   </span>

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { Button } from '@/components/ui/button'
-import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterXIcon } from '@/icons/layout'
+import { FacebookIcon, InstagramIcon, LinkedinIcon, TwitterXIcon } from '@/icons/brand'
 import { cn } from '@/utils/cn'
 import type { SocialLinksProps } from './types'
 

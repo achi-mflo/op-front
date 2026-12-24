@@ -39,11 +39,21 @@ export async function apiRequest<T, M = Record<string, unknown>>(
   path: string,
   options: ApiRequestOptions = {},
 ): Promise<ApiResponse<T, M>> {
+  return request((defaults) => $fetch<ApiResponse<T, M>>(path, { ...options, ...defaults }))
+}
+
+/** Downloads a file that needs the session token, which a plain link cannot send. */
+export async function apiDownload(path: string, query?: Record<string, unknown>): Promise<Blob> {
+  return request((defaults) => $fetch(path, { query, ...defaults, responseType: 'blob' }))
+}
+
+async function request<R>(
+  send: (defaults: { baseURL: string; headers: Record<string, string>; retry: 0 }) => Promise<R>,
+): Promise<R> {
   const token = getToken()
 
   try {
-    return await $fetch<ApiResponse<T, M>>(path, {
-      ...options,
+    return await send({
       baseURL: useRuntimeConfig().public.apiBase,
       headers: {
         Accept: 'application/json',

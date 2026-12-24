@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { CameraIcon } from '@/icons/layout'
+import { CameraIcon } from '@lucide/vue'
 
 withDefaults(
   defineProps<{

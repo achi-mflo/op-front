@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { ComboboxTrigger, useForwardProps } from 'reka-ui'
 import type { ComboboxTriggerProps } from 'reka-ui'
-import { ChevronDownIcon } from '@/icons/layout'
+import { ChevronDownIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = defineProps<ComboboxTriggerProps & { class?: HTMLAttributes['class'] }>()

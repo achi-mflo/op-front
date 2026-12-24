@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { SelectScrollDownButton, useForwardProps } from 'reka-ui'
 import type { SelectScrollDownButtonProps } from 'reka-ui'
-import { ChevronDownIcon } from '@/icons/layout'
+import { ChevronDownIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = defineProps<SelectScrollDownButtonProps & { class?: HTMLAttributes['class'] }>()
@@ -26,7 +26,7 @@ const forwarded = useForwardProps(delegated)
     "
   >
     <slot>
-      <ChevronDownIcon />
+      <ChevronDownIcon class="size-5" />
     </slot>
   </SelectScrollDownButton>
 </template>

@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { DropdownMenuItemIndicator, DropdownMenuRadioItem, useForwardPropsEmits } from 'reka-ui'
 import type { DropdownMenuRadioItemEmits, DropdownMenuRadioItemProps } from 'reka-ui'
-import { CheckIcon } from '@/icons/layout'
+import { CheckIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = defineProps<
@@ -34,7 +34,7 @@ const forwarded = useForwardPropsEmits(delegated, emits)
       data-slot="dropdown-menu-radio-item-indicator"
     >
       <DropdownMenuItemIndicator>
-        <CheckIcon class="size-4" />
+        <CheckIcon class="size-4" :stroke-width="2" />
       </DropdownMenuItemIndicator>
     </span>
     <slot />

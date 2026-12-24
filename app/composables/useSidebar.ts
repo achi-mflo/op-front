@@ -20,15 +20,6 @@ export interface SidebarContextType {
   isHovered: Ref<boolean>
   setIsHovered: (isHovered: boolean) => void
   toggleSidebar: () => void
-
-  // Used by the example layouts
-  isExpanded: ComputedRef<boolean>
-  isMobileOpen: Ref<boolean>
-  activeItem: Ref<string | null>
-  openSubmenu: Ref<string | null>
-  toggleMobileSidebar: () => void
-  setActiveItem: (item: string | null) => void
-  toggleSubmenu: (item: string) => void
 }
 
 const SidebarSymbol = Symbol('SidebarContext')
@@ -46,15 +37,11 @@ export function useSidebarProvider(defaultOpen = true) {
   const openMobile = ref(false)
   const isMobile = ref(false)
   const isHovered = ref(false)
-  const isCompact = ref(false)
-  const activeItem = ref<string | null>(null)
-  const openSubmenu = ref<string | null>(null)
 
   const state = computed<'expanded' | 'collapsed'>(() => (open.value ? 'expanded' : 'collapsed'))
 
   const handleResize = () => {
     isMobile.value = window.innerWidth < MOBILE_BREAKPOINT
-    isCompact.value = window.innerWidth < 768
     if (!isMobile.value) {
       openMobile.value = false
     }
@@ -79,20 +66,8 @@ export function useSidebarProvider(defaultOpen = true) {
     }
   }
 
-  const toggleMobileSidebar = () => {
-    setOpenMobile(!openMobile.value)
-  }
-
   const setIsHovered = (value: boolean) => {
     isHovered.value = value
-  }
-
-  const setActiveItem = (item: string | null) => {
-    activeItem.value = item
-  }
-
-  const toggleSubmenu = (item: string) => {
-    openSubmenu.value = openSubmenu.value === item ? null : item
   }
 
   // Adds a keyboard shortcut to toggle the sidebar.
@@ -131,14 +106,6 @@ export function useSidebarProvider(defaultOpen = true) {
     isHovered,
     setIsHovered,
     toggleSidebar,
-
-    isExpanded: computed(() => (isCompact.value ? false : open.value)),
-    isMobileOpen: openMobile,
-    activeItem,
-    openSubmenu,
-    toggleMobileSidebar,
-    setActiveItem,
-    toggleSubmenu,
   }
 
   provide(SidebarSymbol, context)

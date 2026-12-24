@@ -11,7 +11,7 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { BellIcon, DotIcon, XIcon } from '@/icons/layout'
+import { BellIcon, CircleIcon, XIcon } from '@lucide/vue'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/utils/cn'
 import { getInitials } from '@/utils/get-initials'
@@ -46,7 +46,7 @@ const handleOpenChange = (open: boolean) => {
           class="absolute inline-flex h-full w-full animate-ping rounded-full bg-orange-400 opacity-75"
         />
       </span>
-      <BellIcon class="size-auto!" />
+      <BellIcon class="size-5" />
     </DropdownMenuTrigger>
 
     <DropdownMenuContent
@@ -91,7 +91,7 @@ const handleOpenChange = (open: boolean) => {
                 </span>
                 <span class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
                   <span>Project</span>
-                  <DotIcon class="size-2 text-gray-400 dark:text-gray-500" />
+                  <CircleIcon class="size-1 fill-current text-gray-400 dark:text-gray-500" />
                   <span>{{ item.time }}</span>
                 </span>
               </span>

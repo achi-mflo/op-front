@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { SelectIcon, SelectTrigger, useForwardProps } from 'reka-ui'
 import type { SelectTriggerProps } from 'reka-ui'
-import { ChevronDownIcon } from '@/icons/layout'
+import { ChevronDownIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = withDefaults(

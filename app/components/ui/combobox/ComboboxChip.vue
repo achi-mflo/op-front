@@ -3,7 +3,7 @@ import { computed, type HTMLAttributes } from 'vue'
 import { TagsInputItem, TagsInputItemDelete, TagsInputItemText, useForwardProps } from 'reka-ui'
 import type { TagsInputItemProps } from 'reka-ui'
 import { Button } from '@/components/ui/button'
-import { XIcon } from '@/icons/layout'
+import { XIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = withDefaults(

@@ -1,6 +1,7 @@
 import type { Component } from 'vue'
+import type { RoleMenu } from '@/services'
 
-export type MenuType = 'main' | 'others'
+export type MenuType = 'main'
 
 export interface SubItem {
   name: string
@@ -17,4 +18,6 @@ export interface NavItem {
   new?: boolean
   target?: string
   subItems?: SubItem[]
+  /** Only shown to roles with this menu permission. */
+  menu?: RoleMenu
 }

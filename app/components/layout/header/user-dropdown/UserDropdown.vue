@@ -16,12 +16,12 @@ import { useAuth } from '@/composables/useAuth'
 import { useRTL } from '@/composables/useRTL'
 import {
   ChevronDownIcon,
-  GearIcon,
+  CircleUserIcon,
   GlobeIcon,
-  InfoCircleIcon,
+  InfoIcon,
   LogOutIcon,
-  UserCircleIcon,
-} from '@/icons/layout'
+  SettingsIcon,
+} from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 interface Language {
@@ -108,17 +108,17 @@ const handleSelectLanguage = (id: string) => {
       <DropdownMenuSeparator />
 
       <DropdownMenuItem to="/profile">
-        <UserCircleIcon class="size-6" />
+        <CircleUserIcon class="size-6" />
         Edit profile
       </DropdownMenuItem>
 
       <DropdownMenuItem to="/profile">
-        <GearIcon class="size-6" />
+        <SettingsIcon class="size-6" />
         Account settings
       </DropdownMenuItem>
 
       <DropdownMenuItem to="/profile">
-        <InfoCircleIcon class="size-6" />
+        <InfoIcon class="size-6" />
         Support
       </DropdownMenuItem>
 
@@ -189,7 +189,7 @@ const handleSelectLanguage = (id: string) => {
         Sign out
       </DropdownMenuItem>
       <DropdownMenuItem v-else to="/signin">
-        <UserCircleIcon class="size-6" />
+        <CircleUserIcon class="size-6" />
         Sign in
       </DropdownMenuItem>
     </DropdownMenuContent>

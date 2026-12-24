@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Button } from '@/components/ui/button'
 import { useTheme } from '@/composables/useTheme'
-import { MoonIcon, SunIcon } from '@/icons/layout'
+import { MoonIcon, SunIcon } from '@lucide/vue'
 
 const { toggleTheme } = useTheme()
 </script>

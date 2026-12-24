@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '@/components/ui/input-group'
 import { useSidebar } from '@/composables/useSidebar'
-import { HorizontalDotsIcon, MenuTwoIcon, SearchIcon, XIcon } from '@/icons/layout'
+import { EllipsisIcon, MenuIcon, SearchIcon, XIcon } from '@lucide/vue'
 import NotificationDropdown from '../../header/notification-dropdown/NotificationDropdown.vue'
 import ThemeToggleButton from '../../header/theme-toggler/ThemeToggler.vue'
 import UserDropdown from '../../header/user-dropdown/UserDropdown.vue'
@@ -54,7 +54,7 @@ onBeforeUnmount(() => {
           @click="toggleSidebar"
         >
           <XIcon v-if="openMobile" class="size-6" />
-          <MenuTwoIcon v-else class="size-auto! rtl:-scale-x-100" />
+          <MenuIcon v-else class="size-5 rtl:-scale-x-100" />
         </Button>
 
         <RouterLink to="/" class="xl:hidden">
@@ -68,7 +68,7 @@ onBeforeUnmount(() => {
           class="text-gray-700 xl:hidden dark:text-gray-400"
           @click="toggleApplicationMenu"
         >
-          <HorizontalDotsIcon />
+          <EllipsisIcon />
         </Button>
 
         <div class="hidden xl:block">

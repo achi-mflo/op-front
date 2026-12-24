@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { SelectScrollUpButton, useForwardProps } from 'reka-ui'
 import type { SelectScrollUpButtonProps } from 'reka-ui'
-import { ChevronUpIcon } from '@/icons/layout'
+import { ChevronUpIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = defineProps<SelectScrollUpButtonProps & { class?: HTMLAttributes['class'] }>()
@@ -26,7 +26,7 @@ const forwarded = useForwardProps(delegated)
     "
   >
     <slot>
-      <ChevronUpIcon />
+      <ChevronUpIcon class="size-5" />
     </slot>
   </SelectScrollUpButton>
 </template>

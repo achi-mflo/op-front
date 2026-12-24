@@ -18,7 +18,7 @@ import ThemeToggler from '@/components/full-width-pages/auth/ThemeToggler.vue'
 
           <div class="flex max-w-xs flex-col items-center">
             <RouterLink to="/" class="block">
-              <img width="320" src="/images/logo/op-logo-w.png" alt="OrderPang" />
+              <img width="320" src="/images/logo/op-logo-w.webp" alt="OrderPang" />
             </RouterLink>
             <p class="text-center text-gray-400 dark:text-white/60">
               ระบบจัดการออเดอร์สำหรับร้านค้าออนไลน์

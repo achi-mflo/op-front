@@ -16,7 +16,7 @@ defineProps<AppSidebarHeaderProps>()
       <AppLogo v-if="showContent" />
       <img
         v-else
-        src="/images/logo/orderpang-icon.png"
+        src="/images/logo/orderpang-icon.webp"
         alt="OrderPang"
         width="40"
         height="40"

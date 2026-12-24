@@ -3,9 +3,10 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { SidebarMenuItem as UiSidebarMenuItem } from '@/components/ui/sidebar'
-import { ChevronDownIcon } from '@/icons/layout'
+import { ChevronDownIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 import SidebarSubmenuItem from './SidebarSubmenuItem.vue'
+import { isPathInside } from './path'
 import type { NavItem } from './types'
 
 interface SidebarMenuItemProps {
@@ -19,7 +20,7 @@ const props = defineProps<SidebarMenuItemProps>()
 
 const emit = defineEmits<{ (e: 'toggle'): void }>()
 
-const isSubItemActive = (path: string) => path === props.pathname
+const isSubItemActive = (path: string) => isPathInside(props.pathname, path)
 
 const hasSubItems = computed(() => Boolean(props.nav.subItems?.length))
 const hasActiveChild = computed(() =>

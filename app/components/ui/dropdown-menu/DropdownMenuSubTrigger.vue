@@ -2,7 +2,7 @@
 import { computed, type HTMLAttributes } from 'vue'
 import { DropdownMenuSubTrigger, useForwardProps } from 'reka-ui'
 import type { DropdownMenuSubTriggerProps } from 'reka-ui'
-import { ChevronRightIcon } from '@/icons/layout'
+import { ChevronRightIcon } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
 const props = withDefaults(

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useAttrs } from 'vue'
 import type { ButtonSize, ButtonVariant } from '@/components/ui/button'
-import { ChevronRightIcon } from '@/icons/layout'
+import { ChevronRightIcon } from '@lucide/vue'
 import PaginationLink from './PaginationLink.vue'
 
 defineOptions({ inheritAttrs: false })

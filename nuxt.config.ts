@@ -24,23 +24,19 @@ export default defineNuxtConfig({
       apiBase: 'http://127.0.0.1:8000/api/v1',
     },
   },
-  css: [
-    '@fontsource/ibm-plex-sans-thai/400.css',
-    '@fontsource/ibm-plex-sans-thai/500.css',
-    '@fontsource/ibm-plex-sans-thai/600.css',
-    'flatpickr/dist/flatpickr.css',
-    'jsvectormap/dist/jsvectormap.css',
-    '~/assets/main.css',
-  ],
+  css: ['~/assets/fonts.css', '~/assets/main.css'],
   vite: {
     plugins: [tailwindcss()],
+    optimizeDeps: {
+      include: ['@lucide/vue', '@internationalized/date'],
+    },
   },
   app: {
     head: {
       htmlAttrs: { lang: 'th' },
       bodyAttrs: { class: 'dark:bg-gray-900' },
       title: 'OrderPang',
-      link: [{ rel: 'icon', type: 'image/png', href: '/images/logo/orderpang-icon.png' }],
+      link: [{ rel: 'icon', type: 'image/webp', href: '/images/logo/orderpang-icon.webp' }],
     },
   },
 })

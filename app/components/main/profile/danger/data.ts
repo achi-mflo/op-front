@@ -1,4 +1,4 @@
-import { LogOutIcon, TrashBinIcon } from '@/icons/layout'
+import { LogOutIcon, Trash2Icon } from '@lucide/vue'
 import type { DangerActionItem } from './types'
 
 export const defaultDangerActions: DangerActionItem[] = [
@@ -17,7 +17,7 @@ export const defaultDangerActions: DangerActionItem[] = [
     description: 'Permanently remove your account and all data.',
     buttonText: 'Delete',
     variant: 'danger-outline',
-    icon: TrashBinIcon,
+    icon: Trash2Icon,
     iconClass: 'size-5',
   },
 ]
