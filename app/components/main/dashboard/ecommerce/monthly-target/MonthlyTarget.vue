@@ -5,14 +5,15 @@ import VueApexCharts from 'vue3-apexcharts'
 import { useTheme } from '@/composables/useTheme'
 import CardHeader from './CardHeader.vue'
 import MonthlyStats from './MonthlyStats.vue'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 const { isDarkMode } = useTheme()
 
 const series = [75.55]
 const options = computed<ApexOptions>(() => ({
-  colors: ['#9CB9FF'],
+  colors: [brandColors[300]],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     type: 'radialBar',
     height: 330,
     sparkline: {
@@ -53,7 +54,7 @@ const options = computed<ApexOptions>(() => ({
       shade: 'light',
       type: 'horizontal',
       shadeIntensity: 0.5,
-      gradientToColors: ['#465FFF'],
+      gradientToColors: [brandColors[500]],
       inverseColors: false,
       opacityFrom: 1,
       opacityTo: 1,
@@ -61,12 +62,12 @@ const options = computed<ApexOptions>(() => ({
       colorStops: [
         {
           offset: 0,
-          color: '#9CB9FF',
+          color: brandColors[300],
           opacity: 1,
         },
         {
           offset: 100,
-          color: '#465FFF',
+          color: brandColors[500],
           opacity: 1,
         },
       ],

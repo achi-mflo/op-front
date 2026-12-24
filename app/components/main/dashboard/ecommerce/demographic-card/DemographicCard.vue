@@ -4,12 +4,13 @@ import CountryList from './CountryList.vue'
 import CountryMap from './CountryMap.vue'
 import type { Marker } from './CountryMap.vue'
 import { demographicData } from './data'
+import { brandColors } from '@/utils/chart-theme'
 
 const mapMarkers: Marker[] = demographicData.map((country) => ({
   latLng: country.latLng,
   name: country.name,
   style: {
-    fill: '#465FFF',
+    fill: brandColors[500],
     borderWidth: 1,
     borderColor: 'white',
   },

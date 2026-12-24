@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import AppLogo from '@/components/common/AppLogo.vue'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -57,14 +58,7 @@ onBeforeUnmount(() => {
         </Button>
 
         <RouterLink to="/" class="xl:hidden">
-          <img width="154" height="32" class="dark:hidden" src="/images/logo/logo.svg" alt="Logo" />
-          <img
-            width="154"
-            height="32"
-            class="hidden dark:block"
-            src="/images/logo/logo-dark.svg"
-            alt="Logo"
-          />
+          <AppLogo />
         </RouterLink>
 
         <Button

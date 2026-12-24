@@ -4,6 +4,7 @@ import type { ApexOptions, ApexTooltipCustomOpts } from 'apexcharts'
 import VueApexCharts from 'vue3-apexcharts'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTheme } from '@/composables/useTheme'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 interface TooltipSeriesItem {
   name?: string
@@ -37,9 +38,9 @@ const options = computed<ApexOptions>(() => ({
   legend: {
     show: false,
   },
-  colors: ['#465FFF'],
+  colors: [brandColors[500]],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     height: 310,
     type: 'area',
     toolbar: {
@@ -60,7 +61,7 @@ const options = computed<ApexOptions>(() => ({
   markers: {
     size: 0,
     colors: ['#ffffff'],
-    strokeColors: ['#465FFF'],
+    strokeColors: [brandColors[500]],
     strokeWidth: 2,
     hover: {
       size: 5,
@@ -93,13 +94,13 @@ const options = computed<ApexOptions>(() => ({
         w.globals?.categoryLabels?.[dataPointIndex] ??
         w.config.xaxis?.categories?.[dataPointIndex] ??
         ''
-      const colors = w.config.colors ?? ['#465FFF']
+      const colors = w.config.colors ?? [brandColors[500]]
       const seriesList = (w.config.series as unknown as TooltipSeriesItem[]) ?? []
 
       const rows = seriesList
         .map((s, idx) => {
           const val = chartSeries[idx]?.[dataPointIndex]
-          const color = colors[idx] ?? '#465FFF'
+          const color = colors[idx] ?? brandColors[500]
           const formattedVal = typeof val === 'number' ? val.toLocaleString() : (val ?? '')
           return `
               <div class="flex items-center gap-2">
@@ -146,7 +147,7 @@ const options = computed<ApexOptions>(() => ({
         type: 'gradient',
         gradient: {
           colorFrom: isDarkMode.value ? 'rgba(255, 255, 255, 0.1)' : '#ffffff',
-          colorTo: '#9CB9FF',
+          colorTo: brandColors[300],
           stops: [0, 100],
           opacityFrom: 1,
           opacityTo: 1,
@@ -156,7 +157,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         fontSize: '12px',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         colors: isDarkMode.value ? '#94A3B8' : '#6B7280',
       },
     },
@@ -175,7 +176,7 @@ const options = computed<ApexOptions>(() => ({
       },
       style: {
         fontSize: '12px',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         colors: isDarkMode.value ? '#94A3B8' : '#6B7280',
       },
     },

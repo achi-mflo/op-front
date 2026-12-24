@@ -4,13 +4,14 @@ import type { ApexOptions } from 'apexcharts'
 import VueApexCharts from 'vue3-apexcharts'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTheme } from '@/composables/useTheme'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 const { isDarkMode } = useTheme()
 
 const options = computed<ApexOptions>(() => ({
-  colors: ['#465FFF'],
+  colors: [brandColors[500]],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     type: 'bar',
     height: 200,
     toolbar: {
@@ -34,7 +35,7 @@ const options = computed<ApexOptions>(() => ({
     offsetY: -20,
     style: {
       fontSize: '12px',
-      fontFamily: 'Outfit, sans-serif',
+      fontFamily: chartFontFamily,
       fontWeight: 400,
       colors: [isDarkMode.value ? '#94A3B8' : '#364153'],
     },
@@ -69,7 +70,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         colors: isDarkMode.value ? '#94A3B8' : '#364153',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
       },
     },
   },
@@ -113,12 +114,12 @@ const options = computed<ApexOptions>(() => ({
       colorStops: [
         {
           offset: 0,
-          color: '#7592FF',
+          color: brandColors[400],
           opacity: 1,
         },
         {
           offset: 100,
-          color: '#465FFF',
+          color: brandColors[500],
           opacity: 1,
         },
       ],

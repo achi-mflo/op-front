@@ -5,7 +5,6 @@ import { Sidebar, SidebarContent, useSidebar } from '@/components/ui/sidebar'
 import { navItems, othersItems } from './data'
 import AppSidebarHeader from './SidebarHeader.vue'
 import SidebarNavGroup from './SidebarNavGroup.vue'
-import SidebarWidget from './SidebarWidget.vue'
 import type { MenuType, NavItem } from './types'
 
 const menuSections: { type: MenuType; label: string; items: NavItem[] }[] = [
@@ -70,7 +69,6 @@ const handleSubmenuToggle = (index: number, menuType: MenuType) => {
           />
         </div>
       </nav>
-      <SidebarWidget v-if="showContent" />
     </SidebarContent>
   </Sidebar>
 </template>

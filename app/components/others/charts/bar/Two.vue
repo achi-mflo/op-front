@@ -4,13 +4,14 @@ import type { ApexOptions } from 'apexcharts'
 import VueApexCharts from 'vue3-apexcharts'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTheme } from '@/composables/useTheme'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 const { isDarkMode } = useTheme()
 
 const options = computed<ApexOptions>(() => ({
-  colors: ['#7592FF', '#7CD4FD'],
+  colors: [brandColors[400], '#7CD4FD'],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     type: 'bar',
     stacked: true,
     height: 200,
@@ -60,7 +61,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         colors: isDarkMode.value ? '#94A3B8' : '#364153',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         fontSize: '12px',
       },
     },
@@ -75,7 +76,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         colors: isDarkMode.value ? '#94A3B8' : '#364153',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         fontSize: '12px',
       },
       formatter: (val: number) => {

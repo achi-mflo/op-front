@@ -41,7 +41,7 @@ const attrs = useAttrs()
         <span class="text-sm text-gray-500 dark:text-gray-400">
           {{ title }}
         </span>
-        <h4 class="mt-2 text-lg font-bold text-gray-800 dark:text-white/90">
+        <h4 class="mt-2 text-lg font-semibold text-gray-800 dark:text-white/90">
           {{ value }}
         </h4>
       </div>

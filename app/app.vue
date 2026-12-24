@@ -23,8 +23,8 @@ useHead({
   title: computed(() => {
     const title = route.meta.title as string | undefined
     return title
-      ? `${title} | TailAdmin - Vue.js Tailwind CSS Dashboard Template`
-      : 'TailAdmin - Tailwind CSS Admin Dashboard Template'
+      ? `${title} | OrderPang`
+      : 'OrderPang'
   }),
 })
 </script>

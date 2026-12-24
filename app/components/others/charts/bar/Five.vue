@@ -76,7 +76,7 @@ const gridSlots = [
             class="flex min-h-px w-13.75 flex-1 items-center justify-start text-start"
             :key="index"
           >
-            <span class="font-outfit text-xs font-normal text-gray-700 dark:text-gray-400">
+            <span class="font-sans text-xs font-normal text-gray-700 dark:text-gray-400">
               {{ time }}
             </span>
           </div>
@@ -95,7 +95,7 @@ const gridSlots = [
 
           <!-- Day labels row -->
           <div
-            class="flex items-center justify-between text-center font-outfit text-xs font-normal text-gray-700 dark:text-gray-400"
+            class="flex items-center justify-between text-center font-sans text-xs font-normal text-gray-700 dark:text-gray-400"
           >
             <span v-for="(day, index) in dayLabels" class="flex-1" :key="index">
               {{ day }}

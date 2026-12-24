@@ -18,7 +18,16 @@ export default defineNuxtConfig({
       }
     },
   },
+  runtimeConfig: {
+    public: {
+      // Override with NUXT_PUBLIC_API_BASE
+      apiBase: 'http://127.0.0.1:8000/api/v1',
+    },
+  },
   css: [
+    '@fontsource/ibm-plex-sans-thai/400.css',
+    '@fontsource/ibm-plex-sans-thai/500.css',
+    '@fontsource/ibm-plex-sans-thai/600.css',
     'flatpickr/dist/flatpickr.css',
     'jsvectormap/dist/jsvectormap.css',
     '~/assets/main.css',
@@ -28,10 +37,10 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
+      htmlAttrs: { lang: 'th' },
       bodyAttrs: { class: 'dark:bg-gray-900' },
-      title: 'TailAdmin - Tailwind CSS Admin Dashboard Template',
-      link: [{ rel: 'icon', href: '/favicon.ico' }],
+      title: 'OrderPang',
+      link: [{ rel: 'icon', type: 'image/png', href: '/images/logo/orderpang-icon.png' }],
     },
   },
 })

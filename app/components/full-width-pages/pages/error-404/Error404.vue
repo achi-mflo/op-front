@@ -25,7 +25,7 @@ withDefaults(defineProps<Error404Props>(), {
   >
     <GridShape />
     <div class="mx-auto w-full max-w-60.5 text-center sm:max-w-118">
-      <h1 class="mb-8 font-bold text-gray-800 dark:text-white/90">
+      <h1 class="mb-8 font-semibold text-gray-800 dark:text-white/90">
         {{ title }}
       </h1>
 
@@ -52,7 +52,7 @@ withDefaults(defineProps<Error404Props>(), {
     <p
       class="absolute start-1/2 bottom-6 -translate-x-1/2 text-center text-sm text-gray-500 rtl:translate-x-1/2 dark:text-gray-400"
     >
-      &copy; {{ new Date().getFullYear() }} - TailAdmin
+      &copy; {{ new Date().getFullYear() }} - OrderPang
     </p>
   </div>
 </template>

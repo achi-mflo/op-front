@@ -3,7 +3,7 @@ import { cn } from '@/utils'
 
 withDefaults(defineProps<{ title?: string; description?: string; class?: string }>(), {
   title: 'Sign In',
-  description: 'Enter your email and password to sign in!',
+  description: 'Enter your username and password to sign in!',
 })
 </script>
 

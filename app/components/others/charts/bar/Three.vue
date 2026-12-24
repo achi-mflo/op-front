@@ -4,13 +4,14 @@ import type { ApexOptions } from 'apexcharts'
 import VueApexCharts from 'vue3-apexcharts'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { useTheme } from '@/composables/useTheme'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 const { isDarkMode } = useTheme()
 
 const options = computed<ApexOptions>(() => ({
-  colors: ['#7592FF', '#BDB4FE', '#7CD4FD'],
+  colors: [brandColors[400], '#BDB4FE', '#7CD4FD'],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     type: 'bar',
     height: 200,
     toolbar: {
@@ -55,7 +56,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         colors: isDarkMode.value ? '#94A3B8' : '#364153',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         fontSize: '12px',
       },
     },
@@ -70,7 +71,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         colors: isDarkMode.value ? '#94A3B8' : '#364153',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         fontSize: '12px',
       },
     },
@@ -120,7 +121,7 @@ const series = [
     <!-- Legend Indicators -->
     <div class="flex items-center gap-5">
       <div class="flex items-center gap-1.5">
-        <span class="size-2.5 rounded-full bg-[#7592FF]" />
+        <span class="size-2.5 rounded-full bg-brand-400" />
         <span class="text-sm font-normal text-gray-700 dark:text-gray-300"> Shipment </span>
       </div>
       <div class="flex items-center gap-1.5">

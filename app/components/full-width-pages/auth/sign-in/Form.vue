@@ -11,34 +11,54 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '@/components/ui/input-group'
+import { useAuth } from '@/composables/useAuth'
 import { useFormValidation } from '@/composables/useFormValidation'
 import { EyeCloseIcon, EyeIcon } from '@/icons/layout'
+import { ApiError } from '@/services'
 import { validateSignIn, type SignInFormData } from './schema'
 
+const route = useRoute()
+const router = useRouter()
+const { login } = useAuth()
 const showPassword = ref(false)
+const serverError = ref('')
 
 const { values, errorOf, touch, handleSubmit, isSubmitting } = useFormValidation<SignInFormData>(
-  { email: '', password: '', keepLoggedIn: false },
+  { username: '', password: '', keepLoggedIn: false },
   validateSignIn,
 )
 
-const onSubmit = handleSubmit(async () => {
-  // handle submit action
+const onSubmit = handleSubmit(async ({ username, password, keepLoggedIn }) => {
+  serverError.value = ''
+  try {
+    await login({ username: username.trim(), password }, keepLoggedIn)
+  } catch (error) {
+    if (!(error instanceof ApiError)) throw error
+    serverError.value =
+      error.fieldError('username') ?? error.fieldError('password') ?? error.message
+    return
+  }
+  // Re-runs the auth middleware, which sends signed-in users to the page they asked for.
+  await router.replace({ path: '/signin', query: route.query, force: true })
 })
 </script>
 
 <template>
   <form class="space-y-5" novalidate @submit="onSubmit">
-    <Field :data-invalid="Boolean(errorOf('email'))">
-      <FieldLabel class="mb-1.5 block"> Email <span class="text-red-500">*</span> </FieldLabel>
+    <Field :data-invalid="Boolean(errorOf('username'))">
+      <FieldLabel for="username" class="mb-1.5 block">
+        Username <span class="text-red-500">*</span>
+      </FieldLabel>
       <Input
-        v-model="values.email"
-        type="email"
-        placeholder="info@gmail.com"
-        :aria-invalid="errorOf('email') ? 'true' : undefined"
-        @blur="touch('email')"
+        id="username"
+        v-model="values.username"
+        type="text"
+        autocomplete="username"
+        placeholder="Enter your username"
+        :aria-invalid="errorOf('username') ? 'true' : undefined"
+        @blur="touch('username')"
       />
-      <FieldError :errors="[{ message: errorOf('email') }]" />
+      <FieldError :errors="[{ message: errorOf('username') }]" />
     </Field>
 
     <Field :data-invalid="Boolean(errorOf('password'))">
@@ -47,6 +67,7 @@ const onSubmit = handleSubmit(async () => {
         <InputGroupInput
           v-model="values.password"
           :type="showPassword ? 'text' : 'password'"
+          autocomplete="current-password"
           placeholder="Enter your password"
           :aria-invalid="errorOf('password') ? 'true' : undefined"
           @blur="touch('password')"
@@ -87,6 +108,8 @@ const onSubmit = handleSubmit(async () => {
         Forgot password?
       </RouterLink>
     </div>
+
+    <FieldError v-if="serverError" :errors="[{ message: serverError }]" />
 
     <div>
       <Button class="w-full" size="lg" type="submit" :disabled="isSubmitting">

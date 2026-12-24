@@ -17,11 +17,11 @@ import ThemeToggler from '@/components/full-width-pages/auth/ThemeToggler.vue'
           <GridShape />
 
           <div class="flex max-w-xs flex-col items-center">
-            <RouterLink to="/" class="mb-4 block">
-              <img width="231" height="48" src="/images/logo/auth-logo.svg" alt="Logo" />
+            <RouterLink to="/" class="block">
+              <img width="320" src="/images/logo/op-logo-w.png" alt="OrderPang" />
             </RouterLink>
             <p class="text-center text-gray-400 dark:text-white/60">
-              Free and Open-Source Tailwind CSS Admin Dashboard Template
+              ระบบจัดการออเดอร์สำหรับร้านค้าออนไลน์
             </p>
           </div>
         </div>

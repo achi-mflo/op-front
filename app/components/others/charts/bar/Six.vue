@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import type { ApexOptions } from 'apexcharts'
 import VueApexCharts from 'vue3-apexcharts'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 const darkCount = 18
 const lightCount = 18
@@ -12,12 +13,12 @@ const totalBars = darkCount + lightCount + grayCount // 54 bars
 const options = computed<ApexOptions>(() => ({
   series: [{ name: 'Progress', data: Array(totalBars).fill(100) }],
   colors: [
-    ...Array(darkCount).fill('#465FFF'),
-    ...Array(lightCount).fill('#9CB9FF'),
+    ...Array(darkCount).fill(brandColors[500]),
+    ...Array(lightCount).fill(brandColors[300]),
     ...Array(grayCount).fill('#E5E7EB'),
   ],
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     type: 'bar',
     height: 32,
     sparkline: { enabled: true },

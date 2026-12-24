@@ -12,6 +12,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useAuth } from '@/composables/useAuth'
 import { useRTL } from '@/composables/useRTL'
 import {
   ChevronDownIcon,
@@ -46,6 +47,14 @@ const languages: Language[] = [
   { id: 'de', name: 'Deutsch', shortName: 'Deutsch', flag: 'flag-de.svg', dir: 'ltr' },
 ]
 
+const router = useRouter()
+const { user, logout } = useAuth()
+
+const handleSignOut = async () => {
+  await logout()
+  await router.push('/signin')
+}
+
 const { isRtl, setRTL } = useRTL()
 const isOpen = ref(false)
 const currentLocale = ref<string>(isRtl.value ? 'ar' : 'en')
@@ -65,10 +74,16 @@ const handleSelectLanguage = (id: string) => {
   <DropdownMenu :open="isOpen" @update:open="isOpen = $event">
     <DropdownMenuTrigger class="dropdown-toggle flex items-center text-gray-700 dark:text-gray-400">
       <span class="me-3 h-11 w-11 overflow-hidden rounded-lg">
-        <img width="44" height="44" src="/images/user/owner.png" alt="User" />
+        <img
+          width="44"
+          height="44"
+          class="size-full object-cover"
+          :src="user?.avatar_url || '/images/user/owner.png'"
+          :alt="user?.display_name ?? 'User'"
+        />
       </span>
 
-      <span class="me-1 block text-sm font-medium">Musharof</span>
+      <span class="me-1 block text-sm font-medium">{{ user?.display_name ?? 'Guest' }}</span>
 
       <ChevronDownIcon
         :class="
@@ -83,10 +98,10 @@ const handleSelectLanguage = (id: string) => {
     <DropdownMenuContent align="end" :side-offset="12" class="w-65 p-3">
       <div class="px-3 py-2">
         <span class="block text-sm font-medium text-gray-700 dark:text-gray-400">
-          Musharof Chowdhury
+          {{ user?.fullname || user?.display_name || 'Guest' }}
         </span>
-        <span class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
-          randomuser@pimjo.com
+        <span v-if="user" class="mt-0.5 block text-xs text-gray-500 dark:text-gray-400">
+          {{ user.org ? `${user.username} · ${user.org.name}` : user.username }}
         </span>
       </div>
 
@@ -169,9 +184,13 @@ const handleSelectLanguage = (id: string) => {
 
       <DropdownMenuSeparator />
 
-      <DropdownMenuItem variant="destructive" to="/signin">
+      <DropdownMenuItem v-if="user" variant="destructive" @click="handleSignOut">
         <LogOutIcon />
         Sign out
+      </DropdownMenuItem>
+      <DropdownMenuItem v-else to="/signin">
+        <UserCircleIcon class="size-6" />
+        Sign in
       </DropdownMenuItem>
     </DropdownMenuContent>
   </DropdownMenu>

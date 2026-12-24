@@ -6,6 +6,7 @@ import { useTheme } from '@/composables/useTheme'
 import CardHeader from './CardHeader.vue'
 import { getStatisticsSeries, monthKeys } from './data'
 import type { StatisticTab } from './data'
+import { brandColors, chartFontFamily } from '@/utils/chart-theme'
 
 interface TooltipSeriesItem {
   name?: string
@@ -46,12 +47,12 @@ const series = computed(() =>
 const colors = computed(() => {
   switch (selectedTab.value) {
     case 'sales':
-      return ['#465FFF']
+      return [brandColors[500]]
     case 'revenue':
-      return ['#9CB9FF']
+      return [brandColors[300]]
     case 'overview':
     default:
-      return ['#465FFF', '#9CB9FF']
+      return [brandColors[500], brandColors[300]]
   }
 })
 
@@ -61,7 +62,7 @@ const options = computed<ApexOptions>(() => ({
   },
   colors: colors.value,
   chart: {
-    fontFamily: 'Outfit, sans-serif',
+    fontFamily: chartFontFamily,
     height: 310,
     type: 'area',
     toolbar: {
@@ -121,13 +122,13 @@ const options = computed<ApexOptions>(() => ({
         w.globals?.categoryLabels?.[dataPointIndex] ??
         w.config.xaxis?.categories?.[dataPointIndex] ??
         ''
-      const tooltipColors = w.config.colors ?? ['#465FFF']
+      const tooltipColors = w.config.colors ?? [brandColors[500]]
       const seriesList = (w.config.series as unknown as TooltipSeriesItem[]) ?? []
 
       const rows = seriesList
         .map((s, idx) => {
           const val = chartSeries[idx]?.[dataPointIndex]
-          const color = tooltipColors[idx] ?? '#465FFF'
+          const color = tooltipColors[idx] ?? brandColors[500]
           const formattedVal = typeof val === 'number' ? val.toLocaleString() : (val ?? '')
           return `
                 <div class="flex items-center gap-2">
@@ -174,7 +175,7 @@ const options = computed<ApexOptions>(() => ({
         type: 'gradient',
         gradient: {
           colorFrom: isDarkMode.value ? 'rgba(255, 255, 255, 0.1)' : '#ffffff',
-          colorTo: '#9CB9FF',
+          colorTo: brandColors[300],
           stops: [0, 100],
           opacityFrom: 1,
           opacityTo: 1,
@@ -187,7 +188,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         fontSize: '12px',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         colors: isDarkMode.value ? '#94A3B8' : '#6B7280',
       },
     },
@@ -196,7 +197,7 @@ const options = computed<ApexOptions>(() => ({
     labels: {
       style: {
         fontSize: '12px',
-        fontFamily: 'Outfit, sans-serif',
+        fontFamily: chartFontFamily,
         colors: isDarkMode.value ? '#94A3B8' : '#6B7280',
       },
     },

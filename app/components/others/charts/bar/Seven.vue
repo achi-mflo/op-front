@@ -8,7 +8,7 @@ interface CategoryItem {
 }
 
 const categories: CategoryItem[] = [
-  { name: 'Activity', color: 'bg-[#7592FF]' },
+  { name: 'Activity', color: 'bg-brand-400' },
   { name: 'Online Purchases', color: 'bg-[#7CD4FD]' },
   { name: 'Groceries', color: 'bg-[#BDB4FE]' },
   { name: 'Digital Goods', color: 'bg-[#FE9EFE]' },
@@ -22,7 +22,7 @@ const categories: CategoryItem[] = [
     <div class="flex min-w-105 flex-col gap-5 xl:min-w-full">
       <!-- Progress Bar Row -->
       <div class="flex w-full items-center gap-0.5">
-        <div class="h-8 min-w-px flex-1 rounded bg-[#7592FF]" />
+        <div class="h-8 min-w-px flex-1 rounded bg-brand-400" />
         <div class="h-8 w-10.5 shrink-0 rounded bg-[#7CD4FD]" />
         <div class="h-8 w-6.5 shrink-0 rounded bg-[#BDB4FE]" />
         <div class="h-8 w-10 shrink-0 rounded bg-[#FE9EFE]" />

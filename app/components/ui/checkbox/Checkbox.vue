@@ -14,7 +14,14 @@ const props = withDefaults(
       ariaLabel?: string
     }
   >(),
-  { modelValue: undefined, checked: undefined, defaultValue: undefined },
+  {
+    modelValue: undefined,
+    checked: undefined,
+    defaultValue: undefined,
+    // Without these, Vue casts the missing props to `false` and the box never toggles.
+    trueValue: undefined,
+    falseValue: undefined,
+  },
 )
 const emits = defineEmits<{
   (e: 'update:modelValue', value: boolean | 'indeterminate'): void
