@@ -18,7 +18,7 @@ export const navItems: NavItem[] = [
   },
   {
     icon: CircleUserIcon,
-    name: 'User Profile',
+    name: 'โปรไฟล์',
     path: '/profile',
   },
 ]

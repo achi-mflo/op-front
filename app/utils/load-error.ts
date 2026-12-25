@@ -32,3 +32,10 @@ export function describeLoadError(cause: unknown, subject: string, menu: string)
     canRetry: true,
   }
 }
+
+/** Thai text for a form that could not be saved. */
+export function describeSaveError(cause: ApiError): string {
+  if (cause.status === 0) return 'เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'
+  if (cause.status === 422) return 'ข้อมูลบางช่องไม่ถูกต้อง ตรวจสอบแล้วลองใหม่'
+  return 'เกิดข้อผิดพลาดที่เซิร์ฟเวอร์ ลองใหม่อีกครั้ง'
+}

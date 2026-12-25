@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import UserAvatar from '@/components/common/UserAvatar.vue'
 import { Badge } from '@/components/ui/badge'
 import {
   DropdownMenu,
@@ -18,9 +19,7 @@ import {
   ChevronDownIcon,
   CircleUserIcon,
   GlobeIcon,
-  InfoIcon,
   LogOutIcon,
-  SettingsIcon,
 } from '@lucide/vue'
 import { cn } from '@/utils/cn'
 
@@ -59,7 +58,7 @@ const { isRtl, setRTL } = useRTL()
 const isOpen = ref(false)
 const currentLocale = ref<string>(isRtl.value ? 'ar' : 'en')
 const currentLang = computed<Language>(
-  () => languages.find((l) => l.id === currentLocale.value) ?? languages[0],
+  () => languages.find((l) => l.id === currentLocale.value) ?? languages[0]!,
 )
 
 const handleSelectLanguage = (id: string) => {
@@ -73,15 +72,11 @@ const handleSelectLanguage = (id: string) => {
 <template>
   <DropdownMenu :open="isOpen" @update:open="isOpen = $event">
     <DropdownMenuTrigger class="dropdown-toggle flex items-center text-gray-700 dark:text-gray-400">
-      <span class="me-3 h-11 w-11 overflow-hidden rounded-lg">
-        <img
-          width="44"
-          height="44"
-          class="size-full object-cover"
-          :src="user?.avatar_url || '/images/user/owner.png'"
-          :alt="user?.display_name ?? 'User'"
-        />
-      </span>
+      <UserAvatar
+        :name="user?.display_name ?? ''"
+        :src="user?.profile_url"
+        class="me-3 size-11 text-lg"
+      />
 
       <span class="me-1 block text-sm font-medium">{{ user?.display_name ?? 'Guest' }}</span>
 
@@ -109,17 +104,7 @@ const handleSelectLanguage = (id: string) => {
 
       <DropdownMenuItem to="/profile">
         <CircleUserIcon class="size-6" />
-        Edit profile
-      </DropdownMenuItem>
-
-      <DropdownMenuItem to="/profile">
-        <SettingsIcon class="size-6" />
-        Account settings
-      </DropdownMenuItem>
-
-      <DropdownMenuItem to="/profile">
-        <InfoIcon class="size-6" />
-        Support
+        โปรไฟล์
       </DropdownMenuItem>
 
       <DropdownMenuSub>
@@ -186,7 +171,7 @@ const handleSelectLanguage = (id: string) => {
 
       <DropdownMenuItem v-if="user" variant="destructive" @click="handleSignOut">
         <LogOutIcon />
-        Sign out
+        ออกจากระบบ
       </DropdownMenuItem>
       <DropdownMenuItem v-else to="/signin">
         <CircleUserIcon class="size-6" />
