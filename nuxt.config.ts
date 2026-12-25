@@ -21,7 +21,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       // Override with NUXT_PUBLIC_API_BASE
-      apiBase: 'http://127.0.0.1:8000/api/v1',
+      apiBase: 'https://api.orderpang.com/api/v1',
     },
   },
   css: ['~/assets/fonts.css', '~/assets/main.css'],
