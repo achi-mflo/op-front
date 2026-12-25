@@ -9,6 +9,13 @@ export default defineNuxtConfig({
   imports: {
     dirs: [],
   },
+  nitro: {
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
+  },
   hooks: {
     'imports:dirs'(dirs) {
       for (let i = dirs.length - 1; i >= 0; i--) {

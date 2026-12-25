@@ -26,6 +26,7 @@
     "vue3-apexcharts": "^1.11.3"
   },
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
   }
 }
