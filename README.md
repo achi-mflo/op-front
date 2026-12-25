@@ -10,8 +10,9 @@ npm install
 
 ## API
 
-The app talks to the OP2026 API. The default base URL is `http://127.0.0.1:8000/api/v1`.
-To change it, copy `.env.example` to `.env` and edit `NUXT_PUBLIC_API_BASE`.
+The app talks to the OP2026 API. The default is the live API, `https://api.orderpang.com/api/v1`.
+To use a local API, copy `.env.example` to `.env` and restart the dev server.
+On the deployed site, a `NUXT_PUBLIC_API_BASE` variable replaces the default.
 
 - `app/services`: typed API calls (`authService`, `profileService`, `apiRequest`)
 - `app/composables/useAuth.ts`: current user, login and logout
